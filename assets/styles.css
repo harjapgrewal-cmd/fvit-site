@@ -178,8 +178,21 @@ a:hover { color: var(--navy-800); }
 .card-feature h3 { color: #fff; font-size: 1.4rem; }
 .card-feature p { color: #d6e0ee; max-width: 52rem; }
 
+/* Two featured services side by side */
+.feature-grid { display: grid; gap: 1.25rem; margin-bottom: 1.25rem; }
+.feature-grid .card-feature { margin-bottom: 0; }
+.card-flagship { border-color: rgba(45, 212, 191, .45); box-shadow: 0 0 0 1px rgba(45, 212, 191, .25), var(--shadow); }
+.feature-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .45rem; color: #e6edf6; }
+.feature-list li { position: relative; padding-left: 1.5rem; }
+.feature-list li::before {
+  content: ""; position: absolute; left: 0; top: .5em; width: .85rem; height: .45rem;
+  border-left: 2.5px solid var(--teal-400); border-bottom: 2.5px solid var(--teal-400); transform: rotate(-45deg);
+}
+
 /* Who we help */
-.help-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.help-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 640px) { .help-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .help-grid { grid-template-columns: repeat(5, 1fr); } }
 .help-item {
   display: flex; flex-direction: column; align-items: flex-start; gap: .8rem;
   padding: 1.3rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
@@ -269,8 +282,13 @@ body.page-404 main { flex: 1; }
   .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
 }
 @media (min-width: 960px) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
-  .card-feature { grid-template-columns: auto 1fr; gap: 1.6rem; align-items: center; }
+  .cards { grid-template-columns: repeat(6, 1fr); }
+  .cards .card { grid-column: span 2; }
+  /* Centre the last row when it holds two cards */
+  .cards .card:last-child:nth-child(3n + 2) { grid-column: 4 / span 2; }
+  .cards .card:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid .card-feature { grid-template-columns: 1fr; align-items: start; align-content: start; }
 }
 @media (min-width: 900px) {
   .site-nav { display: block; }
