@@ -1,4 +1,4 @@
-/* Fraser Valley IT Services — fvit.ca */
+/* FVIT – Fraser Valley IT Services — fvit.ca */
 :root {
   --navy-950: #071a30;
   --navy-900: #0b2545;
@@ -54,10 +54,12 @@ a:hover { color: var(--navy-800); }
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--navy-900); }
-.brand-mark { width: 40px; height: 40px; flex: none; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-name { font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; white-space: nowrap; }
-.brand-sub { font-size: .75rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.brand-logo { width: auto; height: 56px; flex: none; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-name { font-weight: 800; font-size: 1.45rem; letter-spacing: -.02em; white-space: nowrap; }
+.brand-accent { color: var(--teal-600); }
+.brand-sub { font-size: .68rem; font-weight: 600; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; margin-top: .1rem; }
+.hero-brand { color: #3db8ec; }
 .site-nav { display: none; }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.6rem; }
 .site-nav a { color: var(--navy-900); text-decoration: none; font-weight: 500; font-size: .98rem; }
@@ -230,6 +232,9 @@ body.page-404 main { flex: 1; }
 .notfound p { color: var(--muted); margin: 0 0 1.8rem; }
 
 /* Responsive */
+@media (max-width: 420px) {
+  .brand-logo { height: 48px; }
+}
 @media (min-width: 560px) {
   .hero-actions .btn { width: auto; }
   .cards { grid-template-columns: repeat(2, 1fr); }
@@ -237,7 +242,7 @@ body.page-404 main { flex: 1; }
 @media (min-width: 760px) {
   .why-grid { grid-template-columns: repeat(3, 1fr); }
   .why-item { flex-direction: column; }
-  .contact-grid { grid-template-columns: repeat(3, 1fr); }
+  .contact-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
 }
 @media (min-width: 900px) {
